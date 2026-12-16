@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白黑動物能量靈療所・個案排期表</title>
+<meta name="description" content="白黑動物能量靈療所未來三個月的預約狀況">
+<link rel="preconnect" href="https://docs.google.com">
+<style>
+:root{--bg:#F6FAF4;--card:#FFFFFF;--line:#D7E6D2;--soft:#E8F1E4;--ink:#141414;--ink2:#3E6B35;--muted:#58646A;--open:#DDEFD5;--openLine:#9CCB8E;--few:#FFF1C7;--fewLine:#E3C15A;--full:#ECEDEA;--fullTx:#9AA19C;--today:#141414}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{font-size:13px;color:var(--ink2);font-weight:700;letter-spacing:.04em}
+.lang{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:36px}
+h1{font-family:"Noto Serif TC","Songti TC",serif;font-size:30px;margin:6px 0 2px}
+.sub{font-size:13px;color:var(--muted);line-height:1.6}
+.hero{position:relative;background:linear-gradient(180deg,#EAF4E5,#F6FAF4);border:1px solid var(--line);border-radius:20px;padding:18px 18px 0;margin-top:12px;overflow:hidden}
+.cats{display:flex;justify-content:space-between;align-items:flex-end;margin-top:6px;position:relative}
+.cats svg{display:block}
+.cats .bubble{position:absolute;left:50%;transform:translateX(-50%);bottom:56px;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:4px 10px;font-size:13px;font-weight:700;white-space:nowrap}
+.ground{height:10px;background:repeating-linear-gradient(90deg,#9CCB8E 0 10px,#86BC77 10px 20px);margin:0 -18px;border-top:2px solid #6FA862}
+.eyes{animation:blink 5s infinite}
+@keyframes blink{0%,94%,100%{opacity:1}96%{opacity:0}}
+.notice{background:#FFF7DD;border:1px solid #E8D08A;border-radius:14px;padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.7;white-space:pre-wrap}
+.notice b{display:block;margin-bottom:2px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:16px 2px 8px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}
+.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.mh b{font-size:18px}
+.nav{width:40px;height:40px;border-radius:20px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.nav:disabled{opacity:.35;cursor:default}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.wd{text-align:center;font-size:12px;color:var(--muted);padding:2px 0 4px}
+.day{min-height:58px;border-radius:10px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;padding:4px 2px;background:none}
+.day .n{font-size:16px;font-weight:700}
+.day small{font-size:11px;line-height:1.2}
+.day.open{background:var(--open);border-color:var(--openLine);cursor:pointer}
+.day.few{background:var(--few);border-color:var(--fewLine);cursor:pointer}
+.day.full{background:var(--full);color:var(--fullTx)}
+.day.none{color:#C8CEC9}
+.day.today{box-shadow:inset 0 0 0 2px var(--today)}
+.day.open:hover,.day.few:hover{filter:brightness(.97)}
+.note{font-size:12px;color:var(--muted);margin:10px 4px 0;line-height:1.6}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:16px}
+.steps h2{font-size:17px;margin:0 0 8px}
+.steps ol{margin:0;padding-left:20px;line-height:1.9;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 18px;border-radius:14px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.foot{text-align:center;margin-top:18px;font-size:12px;color:var(--muted)}
+.foot a{color:var(--ink2)}
+.sheet{position:fixed;inset:0;background:rgba(20,20,20,.45);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet[hidden]{display:none}
+.panel{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+@media (min-width:700px){.sheet{align-items:center}.panel{border-radius:22px}}
+.panel h3{margin:0;font-size:20px}
+.msg{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px}
+.loading{grid-column:1/-1;text-align:center;padding:40px 8px;color:var(--muted);font-size:14px}
+.loading i{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:2px;background:#9CCB8E;animation:hop 1s infinite}
+.loading i:nth-child(2){animation-delay:.15s}.loading i:nth-child(3){animation-delay:.3s}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.loading i,.eyes{animation:none}}
+.err{grid-column:1/-1;text-align:center;padding:28px 8px;font-size:14px;line-height:1.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;z-index:10}
+@media (max-width:420px){.day{min-height:52px}.day small{font-size:10px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span class="brand" data-t="brand"></span><button class="lang" id="lang" aria-label="Language"></button></div>
+  <h1 data-t="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="hero">
+    <div class="sub" data-t="heroTx" style="color:#2E4A28;font-size:14px"></div>
+    <div class="cats" id="cats"></div>
+    <div class="ground"></div>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+  <div class="legend" id="legend"></div>
+  <section class="cal" aria-live="polite">
+    <div class="mh"><button class="nav" id="prev" aria-label="上個月">‹</button><b id="mt"></b><button class="nav" id="next" aria-label="下個月">›</button></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <p class="note" data-t="note"></p>
+  <section class="steps"><h2 data-t="stepsH"></h2><ol id="steps"></ol>
+    <div style="margin-top:12px"><a class="btn" id="igBtn" target="_blank" rel="noopener"></a></div></section>
+  <div class="foot"><a href="https://www.petheal.net/" target="_blank" rel="noopener" data-t="site"></a></div>
+</div>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-modal="true">
+  <h3 id="sh"></h3><div class="sub" id="ss"></div><div class="msg" id="sm"></div>
+  <button class="btn" id="go"></button><button class="btn ghost" id="close"></button>
+</div></div>
+<script>
+/* ================= 資料來源 =================
+ * CSV_URL：Google Sheet「公開排期」分頁「發布到網路」嘅 CSV 連結（最快）
+ * JSON_URL：後備，客人排期表 Apps Script（慢少少，但 CSV 出事都照開到）
+ */
+var CSV_URL = '';
+var JSON_URL = 'https://script.google.com/macros/s/AKfycbyQ1tXHW09jBq_0g8xrvlj-wAJbbQk0HsKJUC3RpAYo2QqRHrVrbDTYiM4_htb8uJIq/exec?format=json';
+var DATA = null;
+// 像素貓：K=身體 E=眼 P=瞳孔 N=鼻 T=尾 ；白貓自動加黑色外框
+var CAT = [
+  '..K........K....',
+  '..KK......KK....',
+  '..KKK....KKK....',
+  '..KKKKKKKKKK....',
+  '.KKKKKKKKKKKK...',
+  '.KKEEKKKKEEKK...',
+  '.KKEPKKKKPEKK...',
+  '.KKKKKNNKKKKK...',
+  '..KKKKKKKKKK....',
+  '...KKKKKKKK.....',
+  '..KKKKKKKKKK....',
+  '.KKKKKKKKKKKK.T.',
+  '.KKKKKKKKKKKKTT.',
+  '.KKKKKKKKKKKKT..',
+  '.KKK.KKKK.KKKT..',
+  '..KK.KKKK.KKTT..'
+];
+function catSvg(kind, flip, px, cls) {
+  var H = CAT.length, W = CAT[0].length, white = kind === 'white';
+  var col = white ? { K: '#FFFFFF', T: '#FFFFFF', E: '#8EC5E8', P: '#8EC5E8', N: '#F2A7B5' } : { K: '#1B1B1B', T: '#1B1B1B', E: '#E9D45A', P: '#E9D45A', N: '#E58C9E' };
+  var g = function (x, y) { return y >= 0 && y < H && x >= 0 && x < W ? CAT[y][x] : '.'; };
+  var r = '', eye = '';
+  for (var y = -1; y <= H; y++) for (var x = -1; x <= W; x++) {
+    var c = g(x, y), X = flip ? W - 1 - x : x;
+    if (c === '.') {
+      if (white && (g(x - 1, y) !== '.' || g(x + 1, y) !== '.' || g(x, y - 1) !== '.' || g(x, y + 1) !== '.')) r += '<rect x="' + (X + 1) + '" y="' + (y + 1) + '" width="1" height="1" fill="#1B1B1B"/>';
+      continue;
+    }
+    var rect = '<rect x="' + (X + 1) + '" y="' + (y + 1) + '" width="1" height="1" fill="' + col[c] + '"/>';
+    if (c === 'E' || c === 'P') eye += rect; else r += rect;
+  }
+  // 黑貓加少少反光
+  return '<svg class="' + (cls || '') + '" width="' + (W + 2) * px + '" height="' + (H + 2) * px + '" viewBox="0 0 ' + (W + 2) + ' ' + (H + 2) + '" shape-rendering="crispEdges" aria-hidden="true">' + r + '<g class="eyes">' + eye + '</g></svg>';
+}
+
+var T = {
+  zh: { brand: '白黑動物能量靈療所', title: '個案排期表', updated: '未來三個月的預約狀況・最後更新：{t}（英國時間）',
+    heroTx: '請選擇有名額的日子，再透過 Instagram 私訊白黑預約。', bubble: '歡迎預約',
+    open: '可預約', few: '名額有限', full: '已額滿', left: '可預約', fullS: '額滿',
+    wds: ['一', '二', '三', '四', '五', '六', '日'], month: '{y}年{m}月', noticeH: '最新公告',
+    note: '日期以英國日期為準。線上溝通的實際時間（香港／台灣時間）會於預約時與您確認。名額會隨預約更新，以白黑確認為準。',
+    stepsH: '預約三步', steps: ['在 Instagram 私訊白黑，告知想預約的服務及日子', '按指示填寫表格並付款', '收到確認電郵，預約即完成'],
+    ig: '前往 Instagram 私訊白黑', site: '白黑動物能量靈療所網站', sheetH: '{d}', sheetS: '此日可預約', sheetF: '此日可預約，名額有限',
+    msg: '您好，想查詢 {d} 是否仍有名額？', go: '複製查詢訊息並前往 Instagram', close: '關閉', copied: '已複製訊息，請在 Instagram 貼上', tagOnline: '線上溝通已滿',
+    loading: '正在載入最新名額…', errTx: '暫時未能載入名額，請稍後再試，或直接在 Instagram 私訊白黑查詢。', retry: '再試一次',
+    lang: 'English', dfmt: function (d) { var x = new Date(d + 'T12:00:00Z'); return (x.getUTCMonth() + 1) + '月' + x.getUTCDate() + '日（星期' + '日一二三四五六'[x.getUTCDay()] + '）'; } },
+  en: { brand: 'Chun Yi · Animal Energy Healing Centre', title: 'Booking Calendar', updated: 'Availability for the next three months · Updated {t} (UK time)',
+    heroTx: 'Pick a date with open slots, then message Chun Yi on Instagram to book.', bubble: 'Welcome!',
+    open: 'Available', few: 'Few left', full: 'Fully booked', left: 'Open', fullS: 'Full',
+    wds: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], month: '{M} {y}', noticeH: 'Announcement',
+    note: 'Dates follow UK time. For online sessions, the exact time (Hong Kong / Taiwan time) will be confirmed when you book. Availability changes as bookings come in; final confirmation comes from Chun Yi.',
+    stepsH: 'How to book', steps: ['Message Chun Yi on Instagram with the service and date you would like', 'Fill in the form and make payment as instructed', 'Receive a confirmation email — you are all set'],
+    ig: 'Message Chun Yi on Instagram', site: 'Chun Yi · Animal Energy Healing Centre website', sheetH: '{d}', sheetS: 'This date is available', sheetF: 'Available, but filling up fast',
+    msg: 'Hello, is {d} still available for a booking?', go: 'Copy message & open Instagram', close: 'Close', copied: 'Message copied — paste it in Instagram', tagOnline: 'Online sessions full',
+    loading: 'Loading the latest availability…', errTx: 'Availability could not be loaded right now. Please try again later, or message Chun Yi on Instagram.', retry: 'Try again',
+    lang: '中文', dfmt: function (d) { var x = new Date(d + 'T12:00:00Z'); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getUTCDay()] + ', ' + x.getUTCDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][x.getUTCMonth()]; } }
+};
+var MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+var L = 'zh';
+try { var q = (location.search.match(/[?&]lang=(en|zh)/) || [])[1]; L = q || localStorage.getItem('bhLang') || 'zh'; } catch (e) {}
+if (!T[L]) L = 'zh';
+var byDate = {}, cur = 0, minM = 0, maxM = 0, pick = null, keepMonth = false;
+var ym = function (s) { return Number(s.slice(0, 4)) * 12 + Number(s.slice(5, 7)) - 1; };
+var IG_DEFAULT = 'animalenergyhealingcenter';
+function ukToday() {
+  try { var p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date()), o = {};
+    p.forEach(function (x) { o[x.type] = x.value; }); return o.year + '-' + o.month + '-' + o.day; } catch (e) { return new Date().toISOString().slice(0, 10); }
+}
+function useData(d) {
+  var today = ukToday();
+  d.days = (d.days || []).filter(function (x) { return /^\d{4}-\d{2}-\d{2}$/.test(x.d) && x.d >= today; }); // 舊資料：過咗嘅日子唔顯示
+  if (!d.days.length) return false;
+  d.today = today; d.ig = d.ig || IG_DEFAULT;
+  DATA = d; byDate = {}; d.days.forEach(function (x) { byDate[x.d] = x; });
+  minM = ym(d.days[0].d); maxM = ym(d.days[d.days.length - 1].d);
+  if (!keepMonth) { cur = minM; var fo = d.days.filter(function (x) { return x.s !== 'full'; })[0]; if (fo) cur = ym(fo.d); } // 今個月冇位就跳去有位嗰個月
+  cur = Math.min(Math.max(cur, minM), maxM);
+  return true;
+}
+/* CSV（逗號分隔，支援引號同換行） */
+function parseCsv(txt) {
+  var rows = [], row = [], f = '', q = false;
+  for (var i = 0; i < txt.length; i++) {
+    var c = txt[i];
+    if (q) { if (c === '"') { if (txt[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(f); f = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && txt[i + 1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+    else f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  var d = { days: [] };
+  rows.forEach(function (r) {
+    var k = (r[0] || '').trim();
+    if (k === '#updated') d.updated = r[1] || ''; else if (k === '#notice') d.notice = r[1] || ''; else if (k === '#ig') d.ig = (r[1] || '').trim();
+    else if (/^\d{4}-\d{2}-\d{2}$/.test(k) && /^(open|few|full)$/.test((r[1] || '').trim())) d.days.push({ d: k, s: r[1].trim(), tag: (r[2] || '').trim() });
+  });
+  return d;
+}
+function getWithTimeout(url, ms) {
+  return new Promise(function (ok, bad) {
+    var done = false, tm = setTimeout(function () { if (!done) { done = true; bad(new Error('timeout')); } }, ms);
+    fetch(url, { cache: 'no-store', redirect: 'follow' }).then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+      .then(function (t) { if (!done) { done = true; clearTimeout(tm); ok(t); } }, function (e) { if (!done) { done = true; clearTimeout(tm); bad(e); } });
+  });
+}
+function loadFresh() {
+  var tryCsv = CSV_URL ? getWithTimeout(CSV_URL, 8000).then(function (t) { var d = parseCsv(t); if (!d.days.length) throw new Error('empty'); return d; }) : Promise.reject(new Error('no csv'));
+  return tryCsv.catch(function () { return getWithTimeout(JSON_URL, 20000).then(function (t) { return JSON.parse(t); }); });
+}
+function saveCache(d) { try { localStorage.setItem('bhSched', JSON.stringify({ at: Date.now(), d: d })); } catch (e) {} }
+function readCache() { try { var c = JSON.parse(localStorage.getItem('bhSched') || 'null'); if (c && c.d && Date.now() - c.at < 3 * 864e5) return c.d; } catch (e) {} return null; }
+function t(k, v) { var s = T[L][k]; if (typeof s !== 'string') return s; return s.replace(/\{(\w)\}/g, function (m, x) { return v && v[x] != null ? v[x] : m; }); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+function fmtUpd(s) { var m = String(s).match(/(\d{4})-(\d{2})-(\d{2}) (\d{2}:\d{2})/); if (!m) return s; return L === 'zh' ? Number(m[2]) + '月' + Number(m[3]) + '日 ' + m[4] : Number(m[3]) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m[2]) - 1] + ' ' + m[4]; }
+function igUrl() { return 'https://ig.me/m/' + (DATA ? DATA.ig : IG_DEFAULT); }
+function renderAll() {
+  document.documentElement.lang = L === 'zh' ? 'zh-Hant' : 'en';
+  document.title = t('brand') + '・' + t('title');
+  document.querySelectorAll('[data-t]').forEach(function (el) { el.textContent = t(el.getAttribute('data-t')); });
+  $('lang').textContent = t('lang');
+  $('sub').textContent = DATA ? t('updated', { t: fmtUpd(DATA.updated) }) : t('loading');
+  $('cats').innerHTML = catSvg('black', false, 5) + '<span class="bubble">' + esc(t('bubble')) + '</span>' + catSvg('white', true, 5);
+  if (DATA && DATA.notice) { $('notice').hidden = false; $('notice').innerHTML = '<b>📢 ' + esc(t('noticeH')) + '</b>' + esc(DATA.notice); }
+  $('legend').innerHTML = [['open', '#DDEFD5', '#9CCB8E'], ['few', '#FFF1C7', '#E3C15A'], ['full', '#ECEDEA', '#C9CEC9']].map(function (x) { return '<span><i style="background:' + x[1] + ';border-color:' + x[2] + '"></i>' + esc(t(x[0])) + '</span>'; }).join('');
+  $('steps').innerHTML = t('steps').map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+  $('igBtn').textContent = t('ig'); $('igBtn').href = 'https://www.instagram.com/' + (DATA ? DATA.ig : IG_DEFAULT) + '/';
+  $('close').textContent = t('close'); $('go').textContent = t('go');
+  renderCal();
+}
+var loadState = 'loading';
+function renderCal() {
+  if (!DATA) {
+    $('mt').textContent = ''; $('prev').disabled = $('next').disabled = true;
+    $('grid').innerHTML = loadState === 'error'
+      ? '<div class="err">' + esc(t('errTx')) + '<div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn ghost" id="retry">' + esc(t('retry')) + '</button><a class="btn" href="https://ig.me/m/' + IG_DEFAULT + '" target="_blank" rel="noopener">Instagram</a></div></div>'
+      : '<div class="loading" role="status"><i></i><i></i><i></i><div style="margin-top:10px">' + esc(t('loading')) + '</div></div>';
+    var rb = document.getElementById('retry'); if (rb) rb.onclick = start;
+    return;
+  }
+  var y = Math.floor(cur / 12), m = cur % 12;
+  $('mt').textContent = L === 'zh' ? y + '年' + (m + 1) + '月' : MONTHS_EN[m] + ' ' + y;
+  $('prev').disabled = cur <= minM; $('next').disabled = cur >= maxM;
+  var html = t('wds').map(function (w) { return '<div class="wd">' + w + '</div>'; }).join('');
+  var lead = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7, dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  for (var i = 0; i < lead; i++) html += '<div></div>';
+  for (var d = 1; d <= dim; d++) {
+    var key = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2), e = byDate[key];
+    var cls = 'day ' + (e ? e.s : 'none') + (key === DATA.today ? ' today' : '');
+    var lbl = !e ? '' : e.s === 'full' ? t('fullS') : t('left');
+    var aria = t('dfmt')(key) + '：' + (!e ? '' : e.s === 'full' ? t('full') : e.s === 'few' ? t('few') : t('open')) + (e && e.tag ? '，' + t('tagOnline') : '');
+    var can = e && e.s !== 'full';
+    html += '<button class="' + cls + '"' + (can ? ' data-d="' + key + '"' : ' disabled') + ' aria-label="' + esc(aria) + '"><span class="n">' + d + '</span><small>' + esc(lbl) + '</small>' + (e && e.tag ? '<small style="font-size:9px;color:#8A6D1F">' + esc(L === 'zh' ? '線上滿' : 'Online full') + '</small>' : '') + '</button>';
+  }
+  $('grid').innerHTML = html;
+}
+function openSheet(key) {
+  var e = byDate[key]; pick = key;
+  $('sh').textContent = t('dfmt')(key);
+  $('ss').textContent = (e.s === 'few' ? t('sheetF') : t('sheetS')) + (e.tag ? ' · ' + t('tagOnline') : '');
+  $('sm').textContent = t('msg', { d: t('dfmt')(key) });
+  $('sheet').hidden = false; $('go').focus();
+}
+function toast(s) { var d = document.createElement('div'); d.className = 'toast'; d.setAttribute('role', 'status'); d.textContent = s; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2600); }
+function copy(s) {
+  try { if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s); } catch (e) {}
+  return new Promise(function (res) { var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (e) {} ta.remove(); res(); });
+}
+$('grid').addEventListener('click', function (ev) { var b = ev.target.closest('[data-d]'); if (b) openSheet(b.getAttribute('data-d')); });
+$('prev').onclick = function () { if (cur > minM) { cur--; keepMonth = true; renderCal(); } };
+$('next').onclick = function () { if (cur < maxM) { cur++; keepMonth = true; renderCal(); } };
+$('close').onclick = function () { $('sheet').hidden = true; };
+$('sheet').addEventListener('click', function (ev) { if (ev.target === $('sheet')) $('sheet').hidden = true; });
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') $('sheet').hidden = true; });
+$('go').onclick = function () { var m = $('sm').textContent; copy(m).then(function () { toast(t('copied')); }).catch(function () {}); setTimeout(function () { window.open(igUrl(), '_blank', 'noopener'); }, 250); };
+$('lang').onclick = function () { L = L === 'zh' ? 'en' : 'zh'; try { localStorage.setItem('bhLang', L); } catch (e) {} renderAll(); };
+/* 開頁：先即刻顯示上次睇過嘅資料（如有），同時喺背後攞最新 */
+function start() {
+  loadState = 'loading';
+  var cached = readCache();
+  if (cached && useData(cached)) renderAll(); else { DATA = null; renderAll(); }
+  loadFresh().then(function (d) {
+    if (useData(d)) { saveCache(d); renderAll(); } else throw new Error('no days');
+  }).catch(function () { if (!DATA) { loadState = 'error'; renderAll(); } });
+}
+start();
+/* 嵌入網站時，話俾外面個框知自己有幾高 */
+var lastH = 0;
+function postH() { var w = document.querySelector('.wrap'); if (!w) return; var h = Math.ceil(w.offsetHeight); if (Math.abs(h - lastH) < 4) return; lastH = h; try { window.parent.postMessage({ bhHeight: h }, '*'); } catch (e) {} }
+var _rc = renderCal; renderCal = function () { _rc(); setTimeout(postH, 30); };
+window.addEventListener('load', postH); window.addEventListener('resize', postH); setTimeout(postH, 300);
+</script>
+</body>
+</html>
